@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from .rules import RULE_BY_FUNC
 
 
-@dataclass
+@dataclass(frozen=True)
 class Finding:
     func: str
     risk: str

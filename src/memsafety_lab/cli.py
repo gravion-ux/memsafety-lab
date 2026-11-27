@@ -15,7 +15,12 @@ def main(argv=None) -> int:
     results = []
     for raw in args.paths:
         path = Path(raw)
-        findings = scan_text(path.read_text(encoding="utf-8", errors="ignore"))
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError as exc:
+            print(f"memsafety-lab: error: cannot read {path}: {exc.strerror or exc}", file=sys.stderr)
+            return 2
+        findings = scan_text(text)
         results.append({"file": str(path),
                         "findings": [{"func": f.func, "risk": f.risk, "severity": f.severity,
                                       "line": f.line, "replacement": f.replacement,
